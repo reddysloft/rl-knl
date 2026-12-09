@@ -1,0 +1,197 @@
+/* ============================================================
+   Reddy's Loft — site scripts
+   - Injects shared header & footer (edit once, applies everywhere)
+   - Mobile menu, active link, scrolled header, scroll reveal
+   - Contact form (mailto fallback)
+   ============================================================ */
+
+/* ---- 1. EDIT YOUR SITE DETAILS HERE ---------------------- */
+const SITE = {
+  name: "Reddy's Loft",       // Your loft name
+  logo: "images/logo.png",     // Path to your logo image
+  tagline: "Racing Pigeons",   // Small text under the logo
+  email: "you@example.com",
+  phone: "+00 000 000 0000",
+  location: "Your City, Country",
+  socials: {
+    facebook: "#",
+    instagram: "#",
+    youtube: "#",
+  },
+};
+
+/* Navigation items (label -> file) */
+const NAV = [
+  { label: "Home", href: "index.html" },
+  { label: "About", href: "about.html" },
+  { label: "Pigeons", href: "pigeons.html" },
+  { label: "Results", href: "results.html" },
+  { label: "For Sale", href: "for-sale.html" },
+  { label: "News", href: "news.html" },
+  { label: "Contact", href: "contact.html" },
+];
+
+/* ---- 2. BUILD HEADER ------------------------------------- */
+function currentPage() {
+  const path = window.location.pathname.split("/").pop();
+  return path && path.length ? path : "index.html";
+}
+
+function buildHeader() {
+  const active = currentPage();
+  const links = NAV.map(
+    (n) =>
+      `<li><a href="${n.href}" class="${
+        n.href === active ? "active" : ""
+      }">${n.label}</a></li>`
+  ).join("");
+
+  return `
+  <header class="site-header" id="siteHeader">
+    <nav class="nav">
+      <a href="index.html" class="brand" aria-label="${SITE.name} home">
+        <img class="brand-logo" src="${SITE.logo}" alt="${SITE.name}" />
+        <span class="brand-text">
+          ${SITE.name}
+          <span class="brand-sub">${SITE.tagline}</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        ${links}
+        <li class="nav-cta"><a href="contact.html" class="btn btn--primary" style="color:var(--black)">Get in Touch</a></li>
+      </ul>
+    </nav>
+  </header>`;
+}
+
+/* ---- 3. BUILD FOOTER ------------------------------------- */
+function buildFooter() {
+  const year = new Date().getFullYear();
+  const quickLinks = NAV.map(
+    (n) => `<li><a href="${n.href}">${n.label}</a></li>`
+  ).join("");
+
+  return `
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <img class="brand-logo" src="${SITE.logo}" alt="${SITE.name}" />
+            <span class="brand-text">${SITE.name}<span class="brand-sub">${SITE.tagline}</span></span>
+          </a>
+          <p>Dedicated to breeding and racing champion pigeons. Quality bloodlines, proven results, and a lifelong passion for the sport.</p>
+          <div class="socials">
+            <a href="${SITE.socials.facebook}" aria-label="Facebook">Fb</a>
+            <a href="${SITE.socials.instagram}" aria-label="Instagram">Ig</a>
+            <a href="${SITE.socials.youtube}" aria-label="YouTube">Yt</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>${quickLinks}</ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
+            <li><a href="tel:${SITE.phone.replace(/\s/g, "")}">${SITE.phone}</a></li>
+            <li><span style="color:var(--grey-500)">${SITE.location}</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; ${year} ${SITE.name}. All rights reserved.</span>
+        <span>Designed with passion for the sport of pigeon racing.</span>
+      </div>
+    </div>
+  </footer>`;
+}
+
+/* ---- 4. INIT --------------------------------------------- */
+document.addEventListener("DOMContentLoaded", () => {
+  // Inject header
+  const headerMount = document.getElementById("header");
+  if (headerMount) headerMount.outerHTML = buildHeader();
+
+  // Inject footer
+  const footerMount = document.getElementById("footer");
+  if (footerMount) footerMount.outerHTML = buildFooter();
+
+  // Fill contact placeholders if present
+  document.querySelectorAll("[data-site-email]").forEach((el) => {
+    el.textContent = SITE.email;
+    if (el.tagName === "A") el.href = "mailto:" + SITE.email;
+  });
+  document.querySelectorAll("[data-site-phone]").forEach((el) => {
+    el.textContent = SITE.phone;
+    if (el.tagName === "A") el.href = "tel:" + SITE.phone.replace(/\s/g, "");
+  });
+  document.querySelectorAll("[data-site-location]").forEach((el) => {
+    el.textContent = SITE.location;
+  });
+
+  // Mobile menu
+  const toggle = document.getElementById("navToggle");
+  const links = document.getElementById("navLinks");
+  if (toggle && links) {
+    toggle.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      toggle.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open);
+    });
+    links.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => {
+        links.classList.remove("open");
+        toggle.classList.remove("open");
+      })
+    );
+  }
+
+  // Scrolled header
+  const header = document.getElementById("siteHeader");
+  const onScroll = () => {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 30);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    reveals.forEach((r) => io.observe(r));
+  } else {
+    reveals.forEach((r) => r.classList.add("visible"));
+  }
+
+  // Contact form -> mailto fallback (no backend required)
+  const form = document.getElementById("contactForm");
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get("name") || "";
+      const email = data.get("email") || "";
+      const subject = data.get("subject") || "Website enquiry";
+      const message = data.get("message") || "";
+      const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${message}`;
+      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(
+        subject
+      )}&body=${body}`;
+    });
+  }
+});
