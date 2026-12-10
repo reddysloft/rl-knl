@@ -14,9 +14,8 @@ const SITE = {
   phone: "+00 000 000 0000",
   location: "Kurnool, Andhra Pradesh, INDIA",
   socials: {
-    facebook: "#",
-    instagram: "#",
-    youtube: "#",
+    facebook: "#",   // paste your Facebook page URL
+    instagram: "#",  // paste your Instagram profile URL
   },
 };
 
@@ -90,6 +89,14 @@ function buildFooter() {
             <span class="brand-text">${SITE.name}<span class="brand-sub">${SITE.tagline}</span></span>
           </a>
           <p>Dedicated to breeding and racing champion pigeons. Quality bloodlines, proven results, and a lifelong passion for the sport.</p>
+          <div class="socials">
+            <a href="${SITE.socials.facebook}" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H17V3.6c-.3 0-1.3-.1-2.45-.1-2.42 0-4.05 1.48-4.05 4.2v2.2H7.7V13h2.8v8h3z"/></svg>
+            </a>
+            <a href="${SITE.socials.instagram}" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
         </div>
         <div class="footer-col">
           <h4>Explore</h4>
