@@ -190,20 +190,60 @@ document.addEventListener("DOMContentLoaded", () => {
     reveals.forEach((r) => r.classList.add("visible"));
   }
 
-  // Contact form -> mailto fallback (no backend required)
+  // Contact form -> submits to Formspree (lands in your inbox)
   const form = document.getElementById("contactForm");
+  const status = document.getElementById("formStatus");
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const data = new FormData(form);
-      const name = data.get("name") || "";
-      const email = data.get("email") || "";
-      const subject = data.get("subject") || "Website enquiry";
-      const message = data.get("message") || "";
-      const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${message}`;
-      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(
-        subject
-      )}&body=${body}`;
+      const btn = form.querySelector('button[type="submit"]');
+      const label = btn ? btn.textContent : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Sending...";
+      }
+      if (status) {
+        status.textContent = "";
+        status.className = "form-status";
+      }
+
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        if (res.ok) {
+          form.reset();
+          if (status) {
+            status.textContent = "✓ Thank you! Your message has been sent.";
+            status.classList.add("ok");
+          }
+        } else {
+          const data = await res.json().catch(() => ({}));
+          const msg =
+            data && data.errors
+              ? data.errors.map((x) => x.message).join(", ")
+              : "Sorry, something went wrong. Please email us directly at " +
+                SITE.email + ".";
+          if (status) {
+            status.textContent = msg;
+            status.classList.add("err");
+          }
+        }
+      } catch (err) {
+        if (status) {
+          status.textContent =
+            "Network error. Please try again, or email us directly at " +
+            SITE.email + ".";
+          status.classList.add("err");
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = label;
+        }
+      }
     });
   }
 });

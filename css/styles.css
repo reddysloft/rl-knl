@@ -704,6 +704,18 @@ table.results .pos {
   color: var(--grey-700);
   margin-top: 14px;
 }
+.form-status {
+  font-size: 0.92rem;
+  margin-top: 16px;
+  min-height: 1em;
+}
+.form-status.ok {
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+.form-status.err {
+  color: #e57373;
+}
 
 /* ============================================================
    CTA BAND

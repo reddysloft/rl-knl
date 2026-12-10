@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 </head>
 <body data-page="contact">
   <div id="header"></div>
@@ -58,7 +58,7 @@
           </div>
         </div>
 
-        <form class="form reveal" id="contactForm">
+        <form class="form reveal" id="contactForm" action="https://formspree.io/f/xnpvjkjo" method="POST">
           <div class="form-row">
             <div class="field">
               <label for="name">Name</label>
@@ -78,9 +78,9 @@
             <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
           </div>
           <button type="submit" class="btn btn--primary">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           <p class="form-note">
-            This form opens your email app with the message ready to send. For a
-            direct-submit form, connect a form service (e.g. Formspree) or a backend.
+            Your message is sent straight to our inbox. We'll get back to you as soon as we can.
           </p>
         </form>
       </div>
@@ -88,6 +88,6 @@
   </section>
 
   <div id="footer"></div>
-  <script src="js/main.js?v=2"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
