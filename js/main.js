@@ -90,11 +90,6 @@ function buildFooter() {
             <span class="brand-text">${SITE.name}<span class="brand-sub">${SITE.tagline}</span></span>
           </a>
           <p>Dedicated to breeding and racing champion pigeons. Quality bloodlines, proven results, and a lifelong passion for the sport.</p>
-          <div class="socials">
-            <a href="${SITE.socials.facebook}" aria-label="Facebook">Fb</a>
-            <a href="${SITE.socials.instagram}" aria-label="Instagram">Ig</a>
-            <a href="${SITE.socials.youtube}" aria-label="YouTube">Yt</a>
-          </div>
         </div>
         <div class="footer-col">
           <h4>Explore</h4>
