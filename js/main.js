@@ -31,6 +31,12 @@ const NAV = [
   { label: "Contact", href: "contact.html" },
 ];
 
+/* A phone is only "real" once it contains a non-zero digit
+   (so the +00 000... placeholder is treated as not set). */
+function hasPhone() {
+  return /[1-9]/.test(SITE.phone || "");
+}
+
 /* ---- 2. BUILD HEADER ------------------------------------- */
 function currentPage() {
   const path = window.location.pathname.split("/").pop();
@@ -98,7 +104,7 @@ function buildFooter() {
           <h4>Contact</h4>
           <ul>
             <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
-            <li><a href="tel:${SITE.phone.replace(/\s/g, "")}">${SITE.phone}</a></li>
+            ${hasPhone() ? `<li><a href="tel:${SITE.phone.replace(/\s/g, "")}">${SITE.phone}</a></li>` : ""}
             <li><span style="color:var(--grey-500)">${SITE.location}</span></li>
           </ul>
         </div>
@@ -127,6 +133,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (el.tagName === "A") el.href = "mailto:" + SITE.email;
   });
   document.querySelectorAll("[data-site-phone]").forEach((el) => {
+    if (!hasPhone()) {
+      // Hide the whole phone row until a real number is added
+      const row = el.closest(".info-item") || el;
+      row.style.display = "none";
+      return;
+    }
     el.textContent = SITE.phone;
     if (el.tagName === "A") el.href = "tel:" + SITE.phone.replace(/\s/g, "");
   });
