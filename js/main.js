@@ -10,9 +10,9 @@ const SITE = {
   name: "Reddy's Loft",       // Your loft name
   logo: "images/logo.png",     // Path to your logo image
   tagline: "Racing Pigeons",   // Small text under the logo
-  email: "you@example.com",
+  email: "reddysloft@gmail.com",
   phone: "+00 000 000 0000",
-  location: "Your City, Country",
+  location: "Kurnool, Andhra Pradesh, INDIA",
   socials: {
     facebook: "#",
     instagram: "#",
