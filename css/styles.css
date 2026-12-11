@@ -768,14 +768,15 @@ table.results .pos {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid var(--border);
-  color: var(--grey-300);
+  border: 1px solid var(--gold-deep);
+  color: var(--gold);
   font-size: 0.9rem;
   transition: all var(--transition);
 }
 .socials a:hover {
+  background: rgba(212, 175, 55, 0.12);
   border-color: var(--gold);
-  color: var(--gold);
+  color: var(--gold-soft);
   transform: translateY(-3px);
 }
 
