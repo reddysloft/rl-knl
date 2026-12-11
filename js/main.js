@@ -15,7 +15,7 @@ const SITE = {
   location: "Kurnool, Andhra Pradesh, INDIA",
   socials: {
     facebook: "#",   // paste your Facebook page URL
-    instagram: "#",  // paste your Instagram profile URL
+    instagram: "https://www.instagram.com/reddysloft/",
   },
 };
 
