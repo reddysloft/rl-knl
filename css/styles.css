@@ -564,6 +564,124 @@ p { margin-bottom: 1rem; }
   margin-top: 8px;
 }
 
+/* Clickable card (links to detail page) */
+.card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.card-link:hover { color: inherit; }
+.card-link .card-media img { object-position: right center; }
+.card-link h3 { transition: color var(--transition); }
+.card-link:hover h3 { color: var(--gold); }
+.card-highlight {
+  color: var(--gold);
+  font-weight: 700;
+  margin-top: 0;
+}
+.card-link__cue {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.74rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ============================================================
+   FEATURED BIRD (card image + detailed stats)
+   ============================================================ */
+.feature-bird {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 0;
+  margin: 0 0 44px;
+  border: 1px solid var(--gold-deep);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.feature-bird__media {
+  background: #c9ccd1;
+  display: flex;
+}
+.feature-bird__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.feature-bird__info {
+  padding: 34px 34px 38px;
+}
+.feature-bird__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.feature-bird__head h3 {
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  margin: 0;
+}
+.feature-bird__meta {
+  color: var(--gold);
+  font-size: 0.82rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.feature-bird__lineage {
+  color: var(--grey-100);
+  margin-bottom: 26px;
+  line-height: 1.9;
+}
+.feature-bird__lineage strong { color: var(--white); }
+.feature-bird__sub {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.result-list { list-style: none; }
+.result-list li {
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+  color: var(--grey-300);
+}
+.result-list li:last-child { border-bottom: none; }
+.result-list .pos {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.result-list em {
+  font-style: normal;
+  color: var(--gold-soft);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+@media (max-width: 860px) {
+  .feature-bird { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .result-list li { grid-template-columns: 44px 1fr; }
+  .result-list em { grid-column: 2; text-align: left; }
+}
+
 /* ============================================================
    RESULTS TABLE
    ============================================================ */
