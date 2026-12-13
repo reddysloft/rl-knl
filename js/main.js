@@ -173,6 +173,49 @@ document.addEventListener("DOMContentLoaded", () => {
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  // Collapsible card grids: show N cards, "View All" reveals the rest
+  document.querySelectorAll("[data-collapsible]").forEach((grid) => {
+    const limit = parseInt(grid.dataset.collapsible, 10) || 4;
+    const label = grid.dataset.label || "";
+    const cards = Array.from(grid.children);
+    if (cards.length <= limit) return;
+
+    const hideExtra = (hide) => {
+      cards.forEach((c, i) => {
+        if (i >= limit) c.classList.toggle("card-hidden", hide);
+      });
+    };
+    hideExtra(true);
+
+    const wrap = document.createElement("div");
+    wrap.className = "view-all-wrap";
+
+    if (grid.dataset.viewall) {
+      // Link to a dedicated listing page
+      const link = document.createElement("a");
+      link.className = "btn btn--ghost";
+      link.href = grid.dataset.viewall;
+      link.textContent = ("View All " + label).trim() + " \u2192";
+      wrap.appendChild(link);
+    } else {
+      // Expand/collapse inline
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn--ghost";
+      const moreText = ("View All " + label + " (" + cards.length + ")").trim();
+      btn.textContent = moreText;
+      let expanded = false;
+      btn.addEventListener("click", () => {
+        expanded = !expanded;
+        hideExtra(!expanded);
+        btn.textContent = expanded ? "View Less" : moreText;
+      });
+      wrap.appendChild(btn);
+    }
+
+    grid.after(wrap);
+  });
+
   // Scroll reveal
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {

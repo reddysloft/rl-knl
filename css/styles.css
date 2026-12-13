@@ -564,6 +564,13 @@ p { margin-bottom: 1rem; }
   margin-top: 8px;
 }
 
+/* Collapsible grids */
+.card-hidden { display: none !important; }
+.view-all-wrap {
+  text-align: center;
+  margin-top: 44px;
+}
+
 /* Clickable card (links to detail page) */
 .card-link {
   display: flex;
