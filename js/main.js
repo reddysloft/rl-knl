@@ -216,6 +216,52 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.after(wrap);
   });
 
+  // Results distance filters (auto-built per results table)
+  document.querySelectorAll("table.results").forEach((table) => {
+    const body = table.tBodies[0];
+    if (!body) return;
+    const rows = Array.from(body.rows).filter(
+      (r) => !r.classList.contains("group")
+    );
+    const dists = [];
+    rows.forEach((r) => {
+      const d = r.cells[1] ? r.cells[1].textContent.trim() : "";
+      if (d && dists.indexOf(d) === -1) dists.push(d);
+    });
+    if (dists.length <= 1) return;
+    dists.sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+
+    const wrap = table.closest(".table-wrap");
+    if (!wrap) return;
+
+    const bar = document.createElement("div");
+    bar.className = "results-filters";
+    const makeBtn = (label, val, active) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "filter-btn" + (active ? " active" : "");
+      b.textContent = label;
+      b.dataset.km = val;
+      return b;
+    };
+    bar.appendChild(makeBtn("All", "all", true));
+    dists.forEach((d) => bar.appendChild(makeBtn(d, d, false)));
+    wrap.parentNode.insertBefore(bar, wrap);
+
+    bar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      const km = btn.dataset.km;
+      bar.querySelectorAll(".filter-btn").forEach((x) =>
+        x.classList.toggle("active", x === btn)
+      );
+      rows.forEach((r) => {
+        const d = r.cells[1] ? r.cells[1].textContent.trim() : "";
+        r.style.display = km === "all" || d === km ? "" : "none";
+      });
+    });
+  });
+
   // Scroll reveal
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
