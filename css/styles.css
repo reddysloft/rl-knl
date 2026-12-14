@@ -407,7 +407,7 @@ p { margin-bottom: 1rem; }
    PAGE HEADER (inner pages)
    ============================================================ */
 .page-hero {
-  padding: calc(var(--header-h) + 80px) 0 70px;
+  padding: calc(var(--header-h) + 36px) 0 40px;
   text-align: center;
   position: relative;
   background:
@@ -415,6 +415,8 @@ p { margin-bottom: 1rem; }
     var(--black-900);
   border-bottom: 1px solid var(--border);
 }
+.page-hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.2rem); }
+.page-hero .eyebrow { margin-bottom: 10px; }
 .page-hero .breadcrumb {
   font-size: 0.78rem;
   letter-spacing: 1px;
@@ -730,6 +732,86 @@ table.results tbody td {
 }
 table.results tbody tr:last-child td { border-bottom: none; }
 table.results tbody tr:hover { background: var(--surface); }
+table.results tr.group td {
+  background: var(--surface-3);
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+table.results tr.group:hover td { background: var(--surface-3); }
+
+/* Season selector */
+.season-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+}
+.season-tab {
+  min-width: 180px;
+  padding: 18px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+}
+.season-tab:hover {
+  border-color: var(--gold-deep);
+  transform: translateY(-3px);
+}
+.season-tab__label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--grey-500);
+  margin-bottom: 4px;
+}
+.season-tab__year {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.season-tab.active {
+  background: var(--surface-2);
+  border-color: var(--gold);
+  box-shadow: 0 8px 26px rgba(212, 175, 55, 0.18);
+}
+.season-tab.active .season-tab__year { color: var(--gold); }
+.season-panel[hidden] { display: none; }
+
+/* Gold season medallion on the result cards */
+.season-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: radial-gradient(circle at 50% 34%, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.03));
+  color: var(--gold);
+  font-family: var(--font-head);
+  box-shadow: 0 0 26px rgba(212, 175, 55, 0.28);
+}
+.season-badge .yr { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+.season-badge .yr2 { font-size: 1.2rem; font-weight: 600; margin-top: 3px; letter-spacing: 1px; }
+.results-empty {
+  text-align: center;
+  padding: 64px 24px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--grey-500);
+}
 table.results .pos {
   font-family: var(--font-head);
   font-size: 1.2rem;
