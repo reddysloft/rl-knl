@@ -869,9 +869,47 @@ table.results .pos {
    FOOTER
    ============================================================ */
 .site-footer {
-  background: var(--black-900);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(520px circle at 100% 100%, rgba(212, 175, 55, 0.16), transparent 60%),
+    var(--black-900);
   border-top: 1px solid var(--border);
-  padding: 70px 0 30px;
+  padding: 74px 0 30px;
+}
+/* Gold accent line across the very top of the footer */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold-grad);
+  opacity: 0.7;
+}
+/* Logo in the corner with a neon golden glow */
+.site-footer::after {
+  content: "";
+  position: absolute;
+  right: -24px;
+  bottom: -24px;
+  width: 210px;
+  height: 210px;
+  background: url("../images/logo.png") no-repeat center / contain;
+  opacity: 0.85;
+  filter:
+    drop-shadow(0 0 14px rgba(212, 175, 55, 0.7))
+    drop-shadow(0 0 40px rgba(212, 175, 55, 0.4));
+  pointer-events: none;
+  z-index: 0;
+}
+@media (max-width: 600px) {
+  .site-footer::after { width: 140px; height: 140px; right: -16px; bottom: -16px; }
+}
+.site-footer .container {
+  position: relative;
+  z-index: 1;
 }
 .footer-grid {
   display: grid;
