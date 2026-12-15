@@ -622,7 +622,22 @@ p { margin-bottom: 1rem; }
 .feature-bird__media {
   background: transparent;
   display: flex;
+  position: relative;
 }
+
+/* SOLD OUT starburst seal */
+.sold-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 72px;
+  height: 72px;
+  z-index: 4;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+.card-media .sold-badge { width: 62px; height: 62px; top: 8px; right: 8px; }
 .feature-bird__media img {
   width: 100%;
   height: auto;
