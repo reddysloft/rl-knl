@@ -759,6 +759,49 @@ table.results tr.group td {
 }
 table.results tr.group:hover td { background: var(--surface-3); }
 
+/* Article (news feature) */
+.article { max-width: 780px; margin: 0 auto; }
+.article .lead {
+  font-family: var(--font-head);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--gold);
+  margin-bottom: 30px;
+}
+.article h3 {
+  color: var(--white);
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  margin: 40px 0 8px;
+}
+.article h3 + .divider { margin-bottom: 22px; }
+.article p { color: var(--grey-300); }
+.article strong { color: var(--white); }
+.article ul.bullets {
+  list-style: none;
+  margin: 0 0 22px;
+}
+.article ul.bullets li {
+  position: relative;
+  padding: 8px 0 8px 26px;
+  color: var(--grey-100);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+.article ul.bullets li::before {
+  content: "\2605";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+.article .closing {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  color: var(--gold);
+  font-style: italic;
+  text-align: center;
+  margin-top: 36px;
+}
+
 /* Results distance filters */
 .results-filters {
   display: flex;
